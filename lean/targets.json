@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-080834-55F0-EggeFishburnClassicalAvoidersConjecture1016",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A permutation $\\pi$ of $[n]=\\{1,\\ldots,n\\}$ is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if no subsequence has the same relative order as that pattern. The direct sum $\\sigma\\oplus\\tau$ concatenates $\\sigma$ with the entries of $\\tau$ increased by the length of $\\sigma$. A nonempty permutation is sum-indecomposable if it is never a direct sum of two nonempty permutations.\n\nWrite $F_n^{\\mathrm{ind}}(B)$ for the sum-indecomposable Fishburn permutations of length $n$ avoiding every pattern in $B$. Write $S_m(B)$ for the ordinary permutations of length $m$ avoiding every pattern in $B$. Egge’s Conjecture 10.16 compares $|F_n^{\\mathrm{ind}}(2413,2431)|$, $|F_n^{\\mathrm{ind}}(2431,3241)|$, and $|S_{n-1}(2413,3412,2143)|$. Conjecture 10.13 and Lemma 10.15 give the equality of the two Fishburn counts.\n\nThe equality with the classical class, as printed in Conjecture 10.16, asserts that for every integer $n\\ge 1$,\n$$|F_n^{\\mathrm{ind}}(2431,3241)|=|S_{n-1}(2413,3412,2143)|.$$",
+          "title": "Egge’s Conjecture 10.16 on the classical avoidance count printed with 3412",
+          "value": "This equality tests the proposed link between direct-sum components of Fishburn permutations and a classical avoidance class. The choice of the classical basis affects the count already at n = 6."
+        },
+        "zh": {
+          "statement": "设 $\\pi$ 是 $[n]=\\{1,\\ldots,n\\}$ 的置换。若不存在下标 $1\\le i<i+1<j\\le n$ 使得 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称 $\\pi$ 为 Fishburn 置换。若置换没有与给定经典模式相对次序相同的子序列，则称它避免该模式。直和 $\\sigma\\oplus\\tau$ 把 $\\tau$ 的各值加上 $\\sigma$ 的长度后接在 $\\sigma$ 之后。若非空置换无法写成两个非空置换的直和，则称它为直和不可分。\n\n记 $F_n^{\\mathrm{ind}}(B)$ 为长度 $n$、直和不可分且避免 $B$ 中每个模式的 Fishburn 置换类，记 $S_m(B)$ 为长度 $m$ 且避免 $B$ 中每个模式的普通置换类。Egge 猜想 10.16 比较 $|F_n^{\\mathrm{ind}}(2413,2431)|$、$|F_n^{\\mathrm{ind}}(2431,3241)|$ 和 $|S_{n-1}(2413,3412,2143)|$。猜想 10.13 与引理 10.15 给出前两个 Fishburn 计数相等。\n\n猜想 10.16 印出的第三类等式断言，对每个整数 $n\\ge 1$，\n$$|F_n^{\\mathrm{ind}}(2431,3241)|=|S_{n-1}(2413,3412,2143)|.$$",
+          "title": "Egge 猜想 10.16 中印为 3412 的经典置换类计数",
+          "value": "这条等式检验 Fishburn 置换的直和分量与经典模式避免类之间的计数关系。经典一侧的模式选择在 n = 6 时就改变计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1 (2022), §10, Conjecture 10.16, p. 38, equality with the classical class. The claimed equivalence is on p. 39.",
+        "path": "README.md",
+        "prior_credit": "Eric S. Egge posed the three-way equality. His Lemma 10.15 and the proved Conjecture 10.13 give both Fishburn classes the shifted sequence A033321. Callan, Mansour, and Shattuck record 77 at length 5 in Table 2, class 216, via permutation inversion. Albert, Bean, Claesson, Nadeau, Pantone, and Ulfarsson provide the generating function and specifications for the printed classical class in PermPAL. Brignall, Huczynska, and Vatter's Example 6.4 enumerates the classical class with 3142 in place of 3412 by A033321.",
+        "revision": "5d818f7c125ed819e5645731c4c55bfbe0880d12",
+        "sha256": "9dc4610c01f5cb10c654a67d3b01343af162895649fc0f6e61d7e70974032050"
+      },
+      "state": "preparing",
+      "target_digest": "dba8bfa29729a69f861e86956deef4a11fd14883c949c71023d38bd56090637d"
+    }
+  }
 }
