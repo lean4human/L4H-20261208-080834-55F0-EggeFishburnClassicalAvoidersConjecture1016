@@ -24,6 +24,30 @@
           "value": "这条等式检验 Fishburn 置换的直和分量与经典模式避免类之间的计数关系。经典一侧的模式选择在 n = 6 时就改变计数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the first class contains the singleton and the second contains the empty permutation. At n = 6 the counts differ.",
+        "correspondence": {
+          "conclusion": "The affirmative proposition compares that count with the ordinary length n − 1 count for the basis 2413, 3412, 2143.",
+          "correspondence": "Each Boolean test identifies precisely the class membership condition on the finite permutation domain. The two filters therefore give the original second and third cardinalities.",
+          "definitions": "Enumeration uses one-line permutations of the integers 1 through the chosen size. Subsequence ranks characterize classical avoidance. The adjacent-ascent test expresses the bivincular condition. A proper prefix of length k gives a direct-sum cut exactly when it contains only the values 1 through k.",
+          "hypotheses": "The size n is any positive integer. Fishburn permutations are required to be sum-indecomposable and to avoid 2431 and 3241.",
+          "reviewer": "site-review-ytxPJa85KlaaCiue8GRfjcBJUxsFxvG3O7Vvkye51tg",
+          "scope": "Conjecture 10.13 gives the same all-permutation Fishburn count for both bases at every length. They have the same count at zero. Every defining pattern in the two Fishburn bases is sum-indecomposable, so a classical occurrence is confined to one direct-sum component. A forbidden Fishburn triple is also confined to one component, since later components have larger entries, and an adjacent ascent across a cut has its predecessor strictly to the left. The unique sum decomposition and Lemma 10.15 give equal indecomposable generating functions. This reduces the printed three-way assertion to its second-to-third equality.",
+          "source_statement": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1, §10, Conjecture 10.16, p. 38. The Fishburn and classical pattern definitions are in §1. The author discusses A033321 and 10.13 on p. 39."
+        },
+        "dependencies": "Egge §1 and §10 establish the meaning and scope. The accepted Lean4Human proof of 10.13 references FishburnTenThirteen.result at 5946c2135a8058501e3e5253290a7f766ae1443c. Lemma 10.15 gives the indecomposable relation. The frozen Lean target only imports Mathlib list modules.",
+        "domains": "Both sides count finite permutations. Their lengths are n and n − 1 respectively, with n ranging over all positive integers.",
+        "evidence": {
+          "audit_sha256": "092bc8181d427ef8c733a82efaf10c095c9b79e02dec614acd658a3765983570",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fc3c59cbc72b6ff9c415539657c7fd802b09a2b6df82967ca26b29270f4db8ef"
+        },
+        "nonvacuity": "There is one Fishburn and one ordinary permutation in the first case. At n = 6 exact enumeration produces two positive unequal counts, 79 and 77.",
+        "preparer": "site-publication-5d818f7c125ed819e5645731c4c55bfbe0880d12",
+        "reviewer": "site-review-ytxPJa85KlaaCiue8GRfjcBJUxsFxvG3O7Vvkye51tg",
+        "source_sha256": "9dc4610c01f5cb10c654a67d3b01343af162895649fc0f6e61d7e70974032050",
+        "target_digest": "dba8bfa29729a69f861e86956deef4a11fd14883c949c71023d38bd56090637d"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "5d818f7c125ed819e5645731c4c55bfbe0880d12",
         "sha256": "9dc4610c01f5cb10c654a67d3b01343af162895649fc0f6e61d7e70974032050"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dba8bfa29729a69f861e86956deef4a11fd14883c949c71023d38bd56090637d"
     }
   }
