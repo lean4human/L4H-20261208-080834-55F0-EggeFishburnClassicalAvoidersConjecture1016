@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size zero the enumeration has the empty permutation as its only member.",
+      "clause": "permutations",
+      "conclusion": "The resulting natural number is the cardinality of the specified class.",
+      "definitions": "List.range' generates the increasing list of those values. The list is duplicate-free, so permutations' lists each permutation exactly once. Filter retains precisely the successful Boolean tests.",
+      "dependencies": "Mathlib list permutation and range operations implement the one-line permutation convention in Egge §1.",
+      "hypotheses": "Every word presented to a predicate in the target comes from this fixed permutation list.",
+      "nonvacuity": "The enumeration includes all 720 permutations at size six and all 120 at size five before filtering.",
+      "quantifiers": "At each input size the count runs over every permutation of the values 1 through that size.",
+      "scope_and_credit": "The common enumeration routine is used at different sizes for the two classes in Conjecture 10.16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word shorter than four has no subsequence that can witness any of the specified patterns.",
+      "clause": "classical-avoidance",
+      "conclusion": "A permutation passes exactly when every listed pattern is absent.",
+      "definitions": "ranks adds one to the number of smaller values in the subsequence. All values are distinct, so this produces its relative order as a permutation.",
+      "dependencies": "Mathlib List.sublistsLen enumerates the required subsequences. Egge §1 gives classical pattern avoidance by relative order.",
+      "hypotheses": "The patterns in both lists are distinct-value permutations of length four.",
+      "nonvacuity": "The word 3412 is excluded by the printed classical basis at length four.",
+      "quantifiers": "For every forbidden pattern the test checks all subsequences at its length.",
+      "scope_and_credit": "The avoidance relation is the same for the Fishburn and ordinary classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Words of length zero or one have no adjacent pair. The predicate holds vacuously there.",
+      "clause": "fishburn",
+      "conclusion": "The Boolean test forbids precisely the bivincular pattern of Egge §1.",
+      "definitions": "A forbidden triple is an adjacent ascent followed by the predecessor of the first entry.",
+      "dependencies": "The paper defines the Fishburn condition in §1, p. 1.",
+      "hypotheses": "Both indexed positions of each tested pair are in bounds, so getD returns the actual entries.",
+      "nonvacuity": "The permutation 231 fails the predicate at its first adjacent pair.",
+      "quantifiers": "List.range visits all left positions of adjacent pairs in zero-based indexing. List.drop (i + 2) examines all strictly later positions after that pair.",
+      "scope_and_credit": "The Fishburn predicate is used on the second Fishburn class in the original display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton is indecomposable. The empty list fails the explicit nonempty test.",
+      "clause": "direct-sum-indecomposability",
+      "conclusion": "The word must be nonempty and each candidate cut must have some larger value in its prefix.",
+      "definitions": "A cut yields a direct sum precisely when its prefix is the set of values 1 through k. For a permutation this is equivalent to every prefix value being at most k.",
+      "dependencies": "Egge defines direct sum and indecomposability immediately before Lemma 10.15 on p. 38.",
+      "hypotheses": "The argument uses the distinct values 1 through n supplied by the enumeration.",
+      "nonvacuity": "The word 21 has one cut, whose prefix contains 2, and passes.",
+      "quantifiers": "Every proper positive cut k from 1 through length minus one is tested.",
+      "scope_and_credit": "The additional restriction is applied to Fishburn permutations throughout the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 both counts are one. The empty word belongs to the ordinary size-zero class.",
+      "clause": "printed-equality",
+      "conclusion": "The target directly compares the second and third terms of the original display, with the three classical patterns 2413, 3412 and 2143 in print order.",
+      "definitions": "fishburnCount conjoins Fishburn, indecomposable and classical avoidance. classicalCount applies only classical avoidance.",
+      "dependencies": "The original is Egge Conjecture 10.16, p. 38. The equality of the two Fishburn terms follows from the proved 10.13, sum-indecomposability of 2413, 2431 and 3241, and Lemma 10.15.",
+      "hypotheses": "There is no finite cutoff on n. The second index n − 1 is the ordinary natural predecessor throughout the stated range.",
+      "nonvacuity": "At n = 6 independent enumeration counts 79 Fishburn permutations and 77 ordinary permutations, and Lean checks these equalities against the frozen target.",
+      "quantifiers": "The target quantifies over all natural numbers satisfying 1 ≤ n, the positive lengths in the paper.",
+      "scope_and_credit": "Egge is the author of the displayed three-way comparison. This registration addresses the classical-class equality. The nearby A078482 remark concerns the intersection of the Fishburn classes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fc3c59cbc72b6ff9c415539657c7fd802b09a2b6df82967ca26b29270f4db8ef",
+  "repository": "lean4human/L4H-20261208-080834-55F0-EggeFishburnClassicalAvoidersConjecture1016",
+  "reviewer_operation": "site-review-ytxPJa85KlaaCiue8GRfjcBJUxsFxvG3O7Vvkye51tg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen bilingual registration and official Lean target retain the positive domain, the second Fishburn basis, sum-indecomposability, the size shift and the exact classical basis printed on p. 38. The existing 10.13 result and Lemma 10.15 supply the equality of the first two counts by unique direct sums, leaving exactly the registered comparison. Egge reports checks through n = 15 and attributes the comparison to A033321. The printed basis already gives 77 at classical size five, confirmed by Table 2, class 216 of Callan, Mansour and Shattuck after inverting permutations. The second Fishburn class gives 79 at size six. Example 6.4 of Brignall, Huczynska and Vatter gives the corresponding A033321 sequence for the basis with 3142. This evidence establishes the distinction and the frozen target faithfully records the equality as printed.",
+  "source_digest": "9dc4610c01f5cb10c654a67d3b01343af162895649fc0f6e61d7e70974032050",
+  "target_id": "proposition"
+}

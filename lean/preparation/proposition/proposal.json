@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation $\\pi$ of $[n]=\\{1,\\ldots,n\\}$",
+      "id": "permutations",
+      "lean_fragment": "def EggeFishburnTenSixteen.count (n : ℕ) (condition : List ℕ → Bool) : ℕ :=\n  ((List.range' 1 n).permutations'.filter condition).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no subsequence has the same relative order as that pattern",
+      "id": "classical-avoidance",
+      "lean_fragment": "def EggeFishburnTenSixteen.avoids (patterns : List (List ℕ)) (word : List ℕ) : Bool :=\n  patterns.all fun pattern =>\n    !(word.sublistsLen pattern.length).any fun subword => ranks subword == pattern",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$",
+      "id": "fishburn",
+      "lean_fragment": "def EggeFishburnTenSixteen.isFishburn (word : List ℕ) : Bool :=\n  (List.range (word.length - 1)).all fun i =>\n    !(decide (word.getD i 0 < word.getD (i + 1) 0) &&\n      (word.drop (i + 2)).any fun value => value + 1 == word.getD i 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonempty permutation is sum-indecomposable if it is never a direct sum of two nonempty permutations",
+      "id": "direct-sum-indecomposability",
+      "lean_fragment": "def EggeFishburnTenSixteen.isSumIndecomposable (word : List ℕ) : Bool :=\n  !word.isEmpty && (List.range' 1 (word.length - 1)).all fun k =>\n    (word.take k).any fun value => decide (k < value)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|F_n^{\\mathrm{ind}}(2431,3241)|=|S_{n-1}(2413,3412,2143)|.$$",
+      "id": "printed-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    EggeFishburnTenSixteen.fishburnCount n [[2, 4, 3, 1], [3, 2, 4, 1]] =\n      EggeFishburnTenSixteen.classicalCount (n - 1) [[2, 4, 1, 3], [3, 4, 1, 2], [2, 1, 4, 3]]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5d818f7c125ed819e5645731c4c55bfbe0880d12",
+  "reading": {
+    "en": {
+      "contribution": "The target states the equality between the second Fishburn count and the classical count exactly as printed in arXiv:2208.01484v1, including the classical pattern 3412. The established counts in Conjecture 10.13 and the unique direct-sum decomposition give equality between the two Fishburn counts.",
+      "credit": "Eric S. Egge formulates Conjecture 10.16 in the sole arXiv version dated 2 August 2022. Callan, Mansour and Shattuck enumerate the inverse classical basis in Table 2, class 216. Brignall, Huczynska and Vatter enumerate the different basis containing 3142 in Example 6.4.",
+      "motivation": "Eric S. Egge compares the counts of two classes of sum-indecomposable Fishburn permutations with the count of a classical avoidance class at one lower length.",
+      "statement": "A permutation $\\pi$ of $[n]=\\{1,\\ldots,n\\}$ is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if no subsequence has the same relative order as that pattern. The direct sum $\\sigma\\oplus\\tau$ concatenates $\\sigma$ with the entries of $\\tau$ increased by the length of $\\sigma$. A nonempty permutation is sum-indecomposable if it is never a direct sum of two nonempty permutations.\n\nWrite $F_n^{\\mathrm{ind}}(B)$ for the sum-indecomposable Fishburn permutations of length $n$ avoiding every pattern in $B$. Write $S_m(B)$ for the ordinary permutations of length $m$ avoiding every pattern in $B$. Egge’s Conjecture 10.16 compares $|F_n^{\\mathrm{ind}}(2413,2431)|$, $|F_n^{\\mathrm{ind}}(2431,3241)|$, and $|S_{n-1}(2413,3412,2143)|$. Conjecture 10.13 and Lemma 10.15 give the equality of the two Fishburn counts.\n\nThe equality with the classical class, as printed in Conjecture 10.16, asserts that for every integer $n\\ge 1$,\n$$|F_n^{\\mathrm{ind}}(2431,3241)|=|S_{n-1}(2413,3412,2143)|.$$",
+      "title": "Egge’s Conjecture 10.16 on the classical avoidance count printed with 3412"
+    },
+    "zh": {
+      "contribution": "冻结目标保留 arXiv:2208.01484v1 印出的第二个 Fishburn 计数与经典类计数之间的等式，使用印刷模式 3412。已证明的猜想 10.13 和唯一的直和分解给出两个 Fishburn 计数相等。",
+      "credit": "Eric S. Egge 在 2022 年 8 月 2 日公开的 arXiv 版本中提出猜想 10.16。Callan、Mansour 和 Shattuck 的表 2 第 216 类枚举了逐一取逆后的经典模式组。Brignall、Huczynska 和 Vatter 的例 6.4 枚举含 3142 的另一模式组。",
+      "motivation": "Eric S. Egge 比较两个直和不可分的 Fishburn 置换类的计数，以及长度少一的经典模式避免类的计数。",
+      "statement": "设 $\\pi$ 是 $[n]=\\{1,\\ldots,n\\}$ 的置换。若不存在下标 $1\\le i<i+1<j\\le n$ 使得 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称 $\\pi$ 为 Fishburn 置换。若置换没有与给定经典模式相对次序相同的子序列，则称它避免该模式。直和 $\\sigma\\oplus\\tau$ 把 $\\tau$ 的各值加上 $\\sigma$ 的长度后接在 $\\sigma$ 之后。若非空置换无法写成两个非空置换的直和，则称它为直和不可分。\n\n记 $F_n^{\\mathrm{ind}}(B)$ 为长度 $n$、直和不可分且避免 $B$ 中每个模式的 Fishburn 置换类，记 $S_m(B)$ 为长度 $m$ 且避免 $B$ 中每个模式的普通置换类。Egge 猜想 10.16 比较 $|F_n^{\\mathrm{ind}}(2413,2431)|$、$|F_n^{\\mathrm{ind}}(2431,3241)|$ 和 $|S_{n-1}(2413,3412,2143)|$。猜想 10.13 与引理 10.15 给出前两个 Fishburn 计数相等。\n\n猜想 10.16 印出的第三类等式断言，对每个整数 $n\\ge 1$，\n$$|F_n^{\\mathrm{ind}}(2431,3241)|=|S_{n-1}(2413,3412,2143)|.$$",
+      "title": "Egge 猜想 10.16 中印为 3412 的经典置换类计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-080834-55F0-EggeFishburnClassicalAvoidersConjecture1016",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the first class contains the singleton and the second contains the empty permutation. At n = 6 the counts differ.",
+    "correspondence": {
+      "conclusion": "The affirmative proposition compares that count with the ordinary length n − 1 count for the basis 2413, 3412, 2143.",
+      "correspondence": "Each Boolean test identifies precisely the class membership condition on the finite permutation domain. The two filters therefore give the original second and third cardinalities.",
+      "definitions": "Enumeration uses one-line permutations of the integers 1 through the chosen size. Subsequence ranks characterize classical avoidance. The adjacent-ascent test expresses the bivincular condition. A proper prefix of length k gives a direct-sum cut exactly when it contains only the values 1 through k.",
+      "hypotheses": "The size n is any positive integer. Fishburn permutations are required to be sum-indecomposable and to avoid 2431 and 3241.",
+      "reviewer": "site-review-ytxPJa85KlaaCiue8GRfjcBJUxsFxvG3O7Vvkye51tg",
+      "scope": "Conjecture 10.13 gives the same all-permutation Fishburn count for both bases at every length. They have the same count at zero. Every defining pattern in the two Fishburn bases is sum-indecomposable, so a classical occurrence is confined to one direct-sum component. A forbidden Fishburn triple is also confined to one component, since later components have larger entries, and an adjacent ascent across a cut has its predecessor strictly to the left. The unique sum decomposition and Lemma 10.15 give equal indecomposable generating functions. This reduces the printed three-way assertion to its second-to-third equality.",
+      "source_statement": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1, §10, Conjecture 10.16, p. 38. The Fishburn and classical pattern definitions are in §1. The author discusses A033321 and 10.13 on p. 39."
+    },
+    "dependencies": "Egge §1 and §10 establish the meaning and scope. The accepted Lean4Human proof of 10.13 references FishburnTenThirteen.result at 5946c2135a8058501e3e5253290a7f766ae1443c. Lemma 10.15 gives the indecomposable relation. The frozen Lean target only imports Mathlib list modules.",
+    "domains": "Both sides count finite permutations. Their lengths are n and n − 1 respectively, with n ranging over all positive integers.",
+    "nonvacuity": "There is one Fishburn and one ordinary permutation in the first case. At n = 6 exact enumeration produces two positive unequal counts, 79 and 77.",
+    "preparer": "site-publication-5d818f7c125ed819e5645731c4c55bfbe0880d12",
+    "reviewer": "site-review-ytxPJa85KlaaCiue8GRfjcBJUxsFxvG3O7Vvkye51tg",
+    "source_sha256": "9dc4610c01f5cb10c654a67d3b01343af162895649fc0f6e61d7e70974032050",
+    "target_digest": "dba8bfa29729a69f861e86956deef4a11fd14883c949c71023d38bd56090637d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric S. Egge"
+    ],
+    "locator": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1 (2022), §10, Conjecture 10.16, p. 38, equality with the classical class. The claimed equivalence is on p. 39.",
+    "path": "README.md",
+    "prior_credit": "Eric S. Egge posed the three-way equality. His Lemma 10.15 and the proved Conjecture 10.13 give both Fishburn classes the shifted sequence A033321. Callan, Mansour, and Shattuck record 77 at length 5 in Table 2, class 216, via permutation inversion. Albert, Bean, Claesson, Nadeau, Pantone, and Ulfarsson provide the generating function and specifications for the printed classical class in PermPAL. Brignall, Huczynska, and Vatter's Example 6.4 enumerates the classical class with 3142 in place of 3412 by A033321.",
+    "revision": "5d818f7c125ed819e5645731c4c55bfbe0880d12",
+    "sha256": "9dc4610c01f5cb10c654a67d3b01343af162895649fc0f6e61d7e70974032050"
+  },
+  "source_digest": "9dc4610c01f5cb10c654a67d3b01343af162895649fc0f6e61d7e70974032050",
+  "sources": {
+    "README.md": {
+      "sha256": "9dc4610c01f5cb10c654a67d3b01343af162895649fc0f6e61d7e70974032050"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Permutation\nimport Mathlib.Data.List.Range\nimport Mathlib.Data.List.Sublists\n\n/-- Standardize a list of distinct values by replacing each value by its rank. -/\ndef EggeFishburnTenSixteen.ranks (word : List ℕ) : List ℕ :=\n  word.map fun value => 1 + (word.filter fun entry => entry < value).length\n\n/-- Test classical avoidance by standardizing subsequences of each pattern's length. -/\ndef EggeFishburnTenSixteen.avoids (patterns : List (List ℕ)) (word : List ℕ) : Bool :=\n  patterns.all fun pattern =>\n    !(word.sublistsLen pattern.length).any fun subword => ranks subword == pattern\n\n/-- At every adjacent ascent, the smaller entry's predecessor must not occur later. -/\ndef EggeFishburnTenSixteen.isFishburn (word : List ℕ) : Bool :=\n  (List.range (word.length - 1)).all fun i =>\n    !(decide (word.getD i 0 < word.getD (i + 1) 0) &&\n      (word.drop (i + 2)).any fun value => value + 1 == word.getD i 0)\n\n/-- A nonempty permutation is sum-indecomposable if no proper nonempty\nprefix of length k consists entirely of values at most k. -/\ndef EggeFishburnTenSixteen.isSumIndecomposable (word : List ℕ) : Bool :=\n  !word.isEmpty && (List.range' 1 (word.length - 1)).all fun k =>\n    (word.take k).any fun value => decide (k < value)\n\n/-- Count the permutations of 1 through n satisfying the given condition. -/\ndef EggeFishburnTenSixteen.count (n : ℕ) (condition : List ℕ → Bool) : ℕ :=\n  ((List.range' 1 n).permutations'.filter condition).length\n\ndef EggeFishburnTenSixteen.fishburnCount (n : ℕ) (patterns : List (List ℕ)) : ℕ :=\n  count n fun word => isFishburn word && isSumIndecomposable word && avoids patterns word\n\ndef EggeFishburnTenSixteen.classicalCount (n : ℕ) (patterns : List (List ℕ)) : ℕ :=\n  count n (avoids patterns)\n\n/-- Egge, arXiv:2208.01484v1, Conjecture 10.16 (p. 38), equality with the\nclassical avoidance class, using the patterns as printed. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    EggeFishburnTenSixteen.fishburnCount n [[2, 4, 3, 1], [3, 2, 4, 1]] =\n      EggeFishburnTenSixteen.classicalCount (n - 1) [[2, 4, 1, 3], [3, 4, 1, 2], [2, 1, 4, 3]]\n",
+    "state": "preparing",
+    "target_digest": "dba8bfa29729a69f861e86956deef4a11fd14883c949c71023d38bd56090637d"
+  },
+  "target_id": "proposition"
+}
